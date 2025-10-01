@@ -1,0 +1,2 @@
+This is demo data for gesture transfer.
+If you see this file in buffer or downloaded, the copy and download logic works!

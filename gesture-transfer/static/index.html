@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gesture Transfer</title>
+        <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 2em; }
+            #result { margin-top: 1em; font-size: 1.2em; }
+        </style>
+    </head>
+    <body>
+        <h1>Gesture Transfer</h1>
+    <h1>Random Text</h1>
+    <textarea id="randomText" rows="10" cols="50" readonly title="Random text to copy">
+Random line 1
+Random line 2
+Random line 3
+Random line 4
+Random line 5
+Random line 6
+Random line 7
+Random line 8
+Random line 9
+Random line 10
+    </textarea>
+    <div id="result" role="status" aria-live="polite"></div>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script>
+        // Removed automatic polling and copying. Now, random text will only be copied when a POST is made from gesture.py (fist gesture).
+    </script>
+    </body>
+</html>
+
+            // All automatic polling and copying code has been removed. No random text will be copied unless triggered by gesture.py (fist gesture).

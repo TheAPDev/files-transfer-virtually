@@ -1,0 +1,2 @@
+This is a test file for gesture transfer.
+If you see this file in buffer or downloaded, the copy logic works!

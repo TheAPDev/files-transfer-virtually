@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesture File Receiver</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>Release your fist</h2>
+  <div id="receivedText" style="width:100%;min-height:200px;border:1px solid #ccc;padding:1em;background:#fafafa;"></div>
+  <script>
+    // Poll the server every second for files_ready state
+    let lastReady = false;
+    async function pollForFilesReady() {
+      try {
+        const resp = await fetch('/api/files_ready');
+        const data = await resp.json();
+        if (data.status === 'files_ready_to_download' && !lastReady) {
+          lastReady = true;
+          // Fetch the random text
+          fetch('/api/random_text')
+            .then(r => r.json())
+            .then(data => {
+              document.getElementById('receivedText').innerText = data.text || 'No text received.';
+            });
+        } else if (data.status !== 'files_ready_to_download') {
+          lastReady = false;
+        }
+      } catch (e) {
+        // Optionally handle error
+      }
+      setTimeout(pollForFilesReady, 1000);
+    }
+    pollForFilesReady();
+  </script>
+</body>
+</html>

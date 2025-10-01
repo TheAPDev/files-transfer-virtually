@@ -1,0 +1,2 @@
+This is a test file for buffer directory.
+You can delete or replace this file as needed.
